@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WMEBEM Summary: Medical Imaging & Paediatric Malignancy</title>
+    <title>Medical Imaging & Paediatric Malignancy | EM Evidence</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <style>
@@ -92,6 +92,25 @@
         }
     </style>
     <link rel="stylesheet" href="tailwind.bundle.css">
+
+    <!-- Click-to-play: outside players (YouTube, Spotify, SoundCloud) load only when asked for, so they set no cookies before then. -->
+    <style>
+        .ctp-button { display:flex; align-items:center; justify-content:center; gap:.6rem; width:100%; min-height:88px; padding:1rem; border:2px dashed #93c5fd; border-radius:12px; background:#eff6ff; color:#1e3a8a; font-weight:700; font-size:1rem; cursor:pointer; text-align:center; }
+        .ctp-button:hover, .ctp-button:focus-visible { background:#dbeafe; border-style:solid; }
+        .ctp-button small { display:block; font-weight:500; color:#475569; font-size:.8rem; }
+        .ctp-video { position:absolute; inset:0; height:100%; border-radius:0; }
+    </style>
+    <script>
+        document.addEventListener('click', function (e) {
+            var btn = e.target.closest('.ctp-button');
+            if (!btn) return;
+            var frame = btn.nextElementSibling;
+            if (!frame || !frame.dataset.src) return;
+            frame.src = frame.dataset.src;
+            frame.hidden = false;
+            btn.remove();
+        });
+    </script>
 </head>
 <body class="antialiased">
 
@@ -420,7 +439,8 @@
                     Video Summary
                 </h2>
                 <div class="responsive-iframe-container rounded-lg shadow-inner overflow-hidden">
-                    <iframe src="https://www.youtube.com/embed/mT8ZMrchLRs" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    <button type="button" class="ctp-button ctp-video"><span>&#9654; Play the video summary<small>Loads the player from YouTube</small></span></button>
+                    <iframe data-src="https://www.youtube-nocookie.com/embed/mT8ZMrchLRs?autoplay=1" hidden title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
                 </div>
             </div>
             
@@ -430,7 +450,8 @@
                     <i class="ph-bold ph-microphone mr-3 text-blue-600"></i>
                     Podcast
                 </h2>
-                <iframe style="border-radius:12px" src="https://open.spotify.com/embed/episode/4Eqd05PLLdLHkdqD36zCUW?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                <button type="button" class="ctp-button"><span>&#9654; Play the podcast<small>Loads the player from Spotify</small></span></button>
+                    <iframe style="border-radius:12px" data-src="https://open.spotify.com/embed/episode/4Eqd05PLLdLHkdqD36zCUW?utm_source=generator" hidden width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
             </div>
 
             <!-- Full Paper Link -->
@@ -452,7 +473,7 @@
 
         <!-- Footer -->
         <footer class="mt-12 text-center text-slate-400 text-sm pb-8">
-            <p class="mb-2">Designed by Dr Jake Turner for West Midlands Evidence Based Medicine Group Ltd.</p>
+            <p class="mb-2">Designed by Dr Jake Turner for EM Evidence.</p>
             <p class="text-xs max-w-2xl mx-auto">
                 This infographic is for educational purposes. <br>
                 <a href="http://creativecommons.org/licenses/by-nc-sa/4.0/" class="underline hover:text-blue-500">CC BY-NC-SA 4.0</a>
